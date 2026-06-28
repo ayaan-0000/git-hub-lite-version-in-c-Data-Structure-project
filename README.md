@@ -1,15 +1,21 @@
-# 🗃️ GitLite — A Mini Git Clone Built From Scratch in C++
+<h1 align="center">🗃️ GitLite — A Mini Git Clone in C++</h1>
 
-An interactive command-line tool that reimplements core Git concepts — users, repositories, staging, commits, branches, and checkout — using **custom-built data structures**, without relying on the STL containers (`vector`, `list`, `map`) for the core repository logic, as required by the Data Structures coursework this was built for.
+<p align="center">
+  <img src="https://img.shields.io/badge/C%2B%2B-00599C?style=for-the-badge&logo=c%2B%2B&logoColor=white" />
+  <img src="https://img.shields.io/badge/Custom%20Data%20Structures-blueviolet?style=for-the-badge" />
+</p>
 
-![C++](https://img.shields.io/badge/C++-00599C?style=flat&logo=c%2B%2B&logoColor=white)
-![Data Structures](https://img.shields.io/badge/Custom-Data%20Structures-blueviolet)
+<p align="center"><b>An interactive command-line tool that reimplements core Git concepts using hand-built data structures instead of the STL.</b></p>
 
-## What it does
+---
 
-GitLite is an interactive REPL that supports:
+## 📖 Project Explanation
 
-**User authentication**
+GitLite is a REPL-style command-line application that models the core ideas behind Git's data model — commit history, named branches, and a staging area — without relying on `std::vector`, `std::list`, or `std::map` for the core repository logic.
+
+It supports three command groups:
+
+**User Authentication**
 ```
 signup <username> <password>
 login <username> <password>
@@ -17,14 +23,14 @@ logout
 change-password <old> <new>
 ```
 
-**Repository management**
+**Repository Management**
 ```
 init <repo_name>
 add-file <filepath> <filename>
 commit <message>
 ```
 
-**Branching & history**
+**Branching & History**
 ```
 log
 branch <branch_name>
@@ -32,26 +38,38 @@ checkout <branch_name>
 branches
 ```
 
-The point of the project: implement the *concepts* behind Git's data model (commit history as a chain/list, branches as named pointers into that history, staged files as a holding structure) using hand-rolled data structures instead of leaning on `std::vector`/`std::map`.
+## 🛠️ Tech Stack
 
-## Project structure
+<p>
+  <img src="https://img.shields.io/badge/Language-C%2B%2B17-00599C?style=flat-square&logo=c%2B%2B" />
+  <img src="https://img.shields.io/badge/Architecture-Modular%20Headers-informational?style=flat-square" />
+</p>
+
+## 🧩 Things Used
+
+- **Custom linked-list based structures** — back the commit history and staging area without STL containers
+- **Modular header design** — `User.h`, `Repository.h`, `DataStructures.h`, and `Utils.h` each own a single responsibility
+- **File-based persistence** — user credentials persisted to `users.txt`
+
+## 📂 Project Structure
+
 ```
 .
-├── main.cpp           # CLI command loop / dispatcher
-├── User.h             # User accounts, auth, password management
-├── Repository.h       # Repo init, staging, commit, branch, checkout, log
-├── DataStructures.h    # Custom linked-list / structures backing the repo model
-├── Utils.h             # Shared helper utilities
+├── main.cpp           # Command-line interface and dispatcher
+├── User.h             # User accounts and authentication
+├── Repository.h       # Repository, staging, commit, and branch logic
+├── DataStructures.h    # Custom data structures backing the repository model
+├── Utils.h             # Shared utility functions
 └── users.txt           # Persisted user credentials
 ```
 
-## How to run
+## 🚀 Build & Run
+
 ```bash
 g++ -std=c++17 main.cpp -o gitlite
 ./gitlite
 ```
 
-Then interact with it like a tiny git:
 ```
 > signup alice pass123
 > login alice pass123
@@ -63,10 +81,16 @@ Then interact with it like a tiny git:
 > log
 ```
 
-## Known issues / TODO
-- A compiled `gitlite.exe` was previously committed to the repo — removed; add a `.gitignore` with `*.exe`, `*.o` going forward so build artifacts never get tracked again.
-- Passwords are stored in `users.txt` without real hashing — fine for a coursework demo, but worth calling out explicitly as "not production-grade auth" if this goes on a resume.
-- No persistence of commits/branches between runs yet (in-memory only per session) — a natural next feature.
+## ⭐ Honest Review
 
-## License
-Add a license (MIT recommended) if you'd like others to reuse this.
+**Strengths:** The header separation here is genuinely good practice — splitting user management, repository logic, data structures, and utilities into distinct files is exactly the kind of modular design that's easy to overlook in a quick coursework project but signals real engineering discipline. The concept itself (reimplementing git's mental model) is also a clever, memorable choice that's more interesting to talk about in an interview than a generic CRUD app.
+
+**Areas for improvement:** Commit and branch state currently only exist in memory for the duration of a session — persisting the actual repository structure to disk (not just user credentials) would make this feel like a complete tool rather than a demo. The credential storage in `users.txt` also doesn't use real password hashing, which is fine for a coursework constraint but worth being upfront about if it comes up in conversation. A short note in the README about *why* STL containers were avoided (the actual coursework constraint) helps a reader understand the design isn't accidental — it's a deliberate, harder version of the problem.
+
+## 👤 Author
+
+Ayaan Amir — Data Structures coursework project.
+
+## 📄 License
+
+MIT
